@@ -110,6 +110,7 @@ button:hover {
 #catalog,
 #cart-list {
   white-space: pre-line; /* сохраняет переносы строк из textContent */
+  overflow-wrap: anywhere;
   line-height: 2;
 }
 
@@ -334,6 +335,7 @@ td button {
 #analytics-summary,
 #analytics-top {
   white-space: pre-line;
+  overflow-wrap: anywhere;
   line-height: 1.7;
 }
 
