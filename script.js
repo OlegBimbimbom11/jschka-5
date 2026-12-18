@@ -1987,6 +1987,7 @@ function handleProductSubmit(event) {
   let products;
   let newNextId = nextProductId;
   let okText;
+  let cartNotice = ""; //сообщение покупателю на странице корзины
   if (editing === null) {
     const newGood = { id: nextProductId, name: name, category: category, price: price, isArchived: false };
     products = goods.concat([newGood]);
@@ -2002,6 +2003,7 @@ function handleProductSubmit(event) {
     okText = "Товар ID " + editing.id + " изменён.";
     if (editing.price !== price && findCartIndex(editing.id) !== -1) {
       okText += " Цена в корзине пересчитана по новому значению; созданные заказы не изменились.";
+      cartNotice = "Цена товара «" + name + "» в корзине изменилась: была " + formatPrice(editing.price) + ", стала " + formatPrice(price) + ".";
     }
   }
 
@@ -2012,6 +2014,9 @@ function handleProductSubmit(event) {
   }
   resetProductForm();
   refreshStoreViews();
+  if (cartNotice !== "") {
+    setMessage(cartMessage, cartNotice, false);
+  }
   setMessage(adminProductsMessage, okText, false);
 }
 
