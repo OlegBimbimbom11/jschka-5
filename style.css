@@ -349,3 +349,12 @@ td button {
 .stage-row button {
   margin-top: 0;
 }
+
+/* v5.0: перенос длинных названий без пробелов */
+#details-info,
+#details-message,
+#history-list,
+.message,
+td {
+  overflow-wrap: anywhere;
+}
