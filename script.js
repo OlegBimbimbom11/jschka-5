@@ -2430,8 +2430,8 @@ function formatMoney(value) {
 function renderAdminAnalytics() {
   analyticsSummary.textContent = "";
   analyticsTop.textContent = "";
-  if (ordersBroken || bankBroken || bank === null) {
-    setMessage(analyticsMessage, "Данные заказов или банка недоступны или повреждены: расчёт не выполнен (нули не показываются).", true);
+  if (ordersBroken || bankBroken || bank === null || catalogBroken || !catalogLoaded) {
+    setMessage(analyticsMessage, "Данные заказов, банка или каталога недоступны или повреждены: расчёт не выполнен (нули не показываются).", true);
     return;
   }
   setMessage(analyticsMessage, "", false);
